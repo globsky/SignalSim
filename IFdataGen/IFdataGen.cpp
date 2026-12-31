@@ -315,6 +315,7 @@ int main(int argc, char* argv[])
 		GloEph[i - 1] = NavData.FindGloEphemeris(GlonassTime, i);
 		NavBitArray[DataBitGNav]->SetEphemeris(i, (PGPS_EPHEMERIS)GloEph[i - 1]);
 	}
+	NavData.CompleteAlmanac(GpsSystem, UtcTime);
 	NavData.CompleteAlmanac(BdsSystem, UtcTime);
 	NavData.CompleteAlmanac(GalileoSystem, UtcTime);
 	NavBitArray[DataBitLNav]->SetAlmanac(NavData.GetGpsAlmanac());

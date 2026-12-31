@@ -251,6 +251,7 @@ int main(int argc, char* argv[])
 	CenterFreq = ScenarioData.OutputParam.CenterFreq;
 
 	ScenarioData.GetCurTime(CurGnssTime, CurUtcTime);
+	ScenarioData.NavData.CompleteAlmanac(GpsSystem, CurUtcTime);
 	ScenarioData.NavData.CompleteAlmanac(BdsSystem, CurUtcTime);
 	ScenarioData.NavData.CompleteAlmanac(GalileoSystem, CurUtcTime);
 
@@ -260,6 +261,7 @@ int main(int argc, char* argv[])
 	NavBitArray.SetEphemeris(BdsSystem, ScenarioData.BdsEphUpdateMask, ScenarioData.BdsEph);
 	NavBitArray.SetEphemeris(GalileoSystem, ScenarioData.GalEphUpdateMask, ScenarioData.GalEph);
 	NavBitArray.SetEphemeris(GlonassSystem, ScenarioData.GloEphUpdateMask, (PGPS_EPHEMERIS *)ScenarioData.GloEph);
+	NavBitArray.SetAlmanac(ScenarioData.NavData);
 
 	// create CSatIfSignal class for visible satellite, all other satellites clear pointer to NULL
 	printf("[INFO]\tGenerating IF data with following satellite signals:\n\n");
