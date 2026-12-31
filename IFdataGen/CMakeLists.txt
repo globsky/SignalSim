@@ -25,7 +25,11 @@ find_package(OpenMP QUIET)
 
 file(GLOB SRC CONFIGURE_DEPENDS
      "IFdataGen.cpp"
-     "../src/*.cpp")      # Adjust the path if your layout differs
+     "../src/*.cpp")
+
+# The standalone generator already builds Trajectory.cpp.
+# NavBitArray.cpp is used by IFdataGenThread and requires ECNavBit.
+list(FILTER SRC EXCLUDE REGEX "/(Trajectory1|NavBitArray)[.]cpp$")
 
 add_executable(IFdataGen ${SRC})
 target_include_directories(IFdataGen PRIVATE ../inc)
